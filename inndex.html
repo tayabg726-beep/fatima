@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Iqra Nawaz — Graphic Designer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0E0E10;
+    --surface:#18181C;
+    --surface-2:#212127;
+    --paper:#F5F3EE;
+    --text:#F5F3EF;
+    --muted:#9A978F;
+    --blue:#4D6BFF;
+    --coral:#FF5A36;
+    --yellow:#F4C300;
+    --line: rgba(245,243,239,0.12);
+    --radius: 2px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--ink);
+    color:var(--text);
+    font-family:'Space Grotesk', sans-serif;
+    overflow-x:hidden;
+  }
+  .mono{font-family:'JetBrains Mono', monospace;}
+  h1,h2,h3{font-family:'Archivo Black', sans-serif; text-transform:uppercase; letter-spacing:-0.02em; line-height:0.95;}
+  a{color:inherit; text-decoration:none;}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 32px;}
+
+  /* -------- NAV -------- */
+  header{
+    position:sticky; top:0; z-index:100;
+    background:rgba(14,14,16,0.85);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav{display:flex; align-items:center; justify-content:space-between; padding:18px 32px;}
+  .logo{font-family:'Archivo Black'; font-size:20px; letter-spacing:-0.02em;}
+  .logo span{color:var(--coral);}
+  .nav-links{display:flex; gap:36px; font-size:14px; text-transform:uppercase; letter-spacing:0.06em;}
+  .nav-links a{position:relative; padding:4px 0; color:var(--muted); transition:color .2s;}
+  .nav-links a:hover, .nav-links a:focus-visible{color:var(--text);}
+  .nav-links a::after{content:"";position:absolute; left:0; bottom:0; width:0; height:1px; background:var(--yellow); transition:width .25s;}
+  .nav-links a:hover::after{width:100%;}
+  .burger{display:none; flex-direction:column; gap:5px; background:none; border:none; cursor:pointer;}
+  .burger span{width:24px; height:2px; background:var(--text);}
+
+  /* -------- HERO -------- */
+  .hero{
+    padding:110px 32px 90px;
+    position:relative;
+    border-bottom:1px solid var(--line);
+  }
+  .hero-grid{
+    display:grid; grid-template-columns: 1.3fr 1fr; gap:60px; align-items:center;
+  }
+  .eyebrow{
+    font-family:'JetBrains Mono'; font-size:13px; color:var(--yellow);
+    letter-spacing:0.08em; text-transform:uppercase; margin-bottom:20px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .eyebrow::before{content:""; width:8px; height:8px; background:var(--yellow); border-radius:50%; display:inline-block;}
+  .hero h1{font-size:clamp(44px, 7vw, 84px); margin-bottom:22px;}
+  .hero h1 em{font-style:normal; color:transparent; -webkit-text-stroke:1.5px var(--text);}
+  .hero p{font-size:18px; color:var(--muted); max-width:480px; line-height:1.6; margin-bottom:34px;}
+  .btn-row{display:flex; gap:16px; flex-wrap:wrap;}
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:14px 26px; font-size:14px; text-transform:uppercase; letter-spacing:0.05em;
+    border-radius:var(--radius); cursor:pointer; border:1px solid transparent; transition:all .2s;
+  }
+  .btn-solid{background:var(--text); color:var(--ink);}
+  .btn-solid:hover{background:var(--yellow);}
+  .btn-ghost{border-color:var(--line); color:var(--text);}
+  .btn-ghost:hover{border-color:var(--text);}
+
+  /* swatch stack — signature element */
+  .swatch-stack{position:relative; height:380px;}
+  .chip{
+    position:absolute; width:220px; padding:22px 20px;
+    background:var(--surface); border:1px solid var(--line);
+    box-shadow:0 20px 40px rgba(0,0,0,0.4);
+    font-family:'JetBrains Mono'; font-size:12px;
+  }
+  .chip .swipe{width:100%; height:64px; margin-bottom:14px; border-radius:1px;}
+  .chip .num{color:var(--muted); font-size:11px;}
+  .chip .name{font-family:'Space Grotesk'; font-weight:700; font-size:15px; text-transform:none; margin-top:4px;}
+  .chip:nth-child(1){top:0; left:10%; transform:rotate(-9deg); z-index:3;}
+  .chip:nth-child(2){top:70px; left:38%; transform:rotate(5deg); z-index:2;}
+  .chip:nth-child(3){top:150px; left:6%; transform:rotate(4deg); z-index:1;}
+  .chip:nth-child(1) .swipe{background:linear-gradient(135deg,var(--coral),#FF8A65);}
+  .chip:nth-child(2) .swipe{background:linear-gradient(135deg,var(--blue),#8AA1FF);}
+  .chip:nth-child(3) .swipe{background:linear-gradient(135deg,var(--yellow),#FFE27A);}
+  .chip:hover{transform:translateY(-6px) rotate(0deg) !important; z-index:5; transition:transform .3s;}
+
+  /* -------- SECTION HEADS -------- */
+  section{padding:100px 32px; border-bottom:1px solid var(--line);}
+  .sec-head{display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:56px; gap:24px; flex-wrap:wrap;}
+  .sec-head .tag{font-family:'JetBrains Mono'; font-size:13px; color:var(--muted); letter-spacing:0.08em; text-transform:uppercase;}
+  .sec-head h2{font-size:clamp(30px,4.5vw,52px);}
+  .sec-head p{color:var(--muted); max-width:340px; font-size:15px; line-height:1.6;}
+
+  /* -------- ABOUT -------- */
+  .about-grid{display:grid; grid-template-columns: 280px 1fr; gap:64px; align-items:start;}
+  .about-card{
+    background:var(--surface); border:1px solid var(--line); padding:28px;
+  }
+  .avatar{
+    width:100%; aspect-ratio:1; background:linear-gradient(160deg,var(--coral),var(--blue));
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Archivo Black'; font-size:64px; margin-bottom:20px;
+  }
+  .about-card .role{font-family:'JetBrains Mono'; font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:0.05em; margin-bottom:6px;}
+  .about-card h3{font-size:22px; margin-bottom:14px; text-transform:none;}
+  .about-card a.email{font-family:'JetBrains Mono'; font-size:13px; color:var(--yellow); word-break:break-all;}
+  .about-copy p{font-size:17px; line-height:1.8; color:var(--muted); margin-bottom:22px;}
+  .about-copy p strong{color:var(--text); font-weight:600;}
+  .stat-row{display:flex; gap:40px; margin-top:36px;}
+  .stat b{font-family:'Archivo Black'; font-size:42px; display:block; color:var(--yellow);}
+  .stat span{font-family:'JetBrains Mono'; font-size:12px; color:var(--muted); text-transform:uppercase;}
+
+  /* -------- SERVICES -------- */
+  .services-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line); border:1px solid var(--line);}
+  .service{
+    background:var(--ink); padding:38px 30px; min-height:200px;
+    display:flex; flex-direction:column; justify-content:space-between;
+    transition:background .25s;
+  }
+  .service:hover{background:var(--surface);}
+  .service .idx{font-family:'JetBrains Mono'; font-size:13px; color:var(--muted);}
+  .service h3{font-size:24px; margin-top:30px; text-transform:none;}
+  .service .dot{width:10px;height:10px;border-radius:50%;margin-bottom:14px;}
+
+  /* -------- TOOLS -------- */
+  .tools-strip{display:flex; flex-wrap:wrap; gap:14px;}
+  .tool-badge{
+    display:flex; align-items:center; gap:12px;
+    padding:16px 22px; background:var(--surface); border:1px solid var(--line);
+    font-size:16px; font-weight:600;
+  }
+  .tool-badge .sq{width:14px; height:14px; flex-shrink:0;}
+
+  /* -------- TEAM -------- */
+  .team-wrap{display:grid; grid-template-columns: 1fr 1fr; gap:70px; align-items:start;}
+  .crew-line{display:flex; align-items:center; gap:16px; margin-bottom:36px;}
+  .avatars{display:flex;}
+  .avatars .a{
+    width:44px; height:44px; border-radius:50%; border:2px solid var(--ink);
+    margin-left:-12px; display:flex; align-items:center; justify-content:center;
+    font-family:'JetBrains Mono'; font-size:13px; font-weight:700;
+  }
+  .avatars .a:first-child{margin-left:0;}
+  .crew-copy p{color:var(--muted); font-size:16px; line-height:1.7; margin-bottom:16px;}
+  .req-list{list-style:none; margin-top:20px;}
+  .req-list li{
+    display:flex; gap:14px; padding:14px 0; border-top:1px solid var(--line);
+    font-family:'JetBrains Mono'; font-size:14px; align-items:center;
+  }
+  .req-list li:last-child{border-bottom:1px solid var(--line);}
+  .req-list li .n{color:var(--yellow); flex-shrink:0;}
+
+  form{display:flex; flex-direction:column; gap:16px;}
+  .field label{
+    display:block; font-family:'JetBrains Mono'; font-size:12px; text-transform:uppercase;
+    letter-spacing:0.05em; color:var(--muted); margin-bottom:8px;
+  }
+  .field input, .field select{
+    width:100%; background:var(--surface); border:1px solid var(--line); color:var(--text);
+    padding:13px 14px; font-family:'Space Grotesk'; font-size:15px; border-radius:var(--radius);
+    outline:none; transition:border-color .2s;
+  }
+  .field input:focus, .field select:focus{border-color:var(--yellow);}
+  .field-row{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+  .file-drop{
+    border:1px dashed var(--line); padding:18px 14px; text-align:center; cursor:pointer;
+    font-family:'JetBrains Mono'; font-size:13px; color:var(--muted); transition:border-color .2s;
+  }
+  .file-drop:hover{border-color:var(--yellow);}
+  /* Visually hidden but still focusable/validatable — fixes the required file
+     input silently blocking form submission when it was display:none */
+  .visually-hidden-file{
+    position:absolute; width:1px; height:1px; padding:0; margin:-1px;
+    overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0;
+  }
+  .form-note{font-family:'JetBrains Mono'; font-size:12px; color:var(--muted); line-height:1.6;}
+  .form-msg{font-family:'JetBrains Mono'; font-size:13px; padding:14px; display:none; margin-top:6px;}
+  .form-msg.show{display:block;}
+  .form-msg.ok{background:rgba(77,107,255,0.12); color:#9CB0FF; border:1px solid var(--blue);}
+
+  /* -------- CONTACT / FOOTER -------- */
+  footer{padding:80px 32px 40px;}
+  .contact-cta{text-align:center; margin-bottom:70px;}
+  .contact-cta h2{font-size:clamp(34px,6vw,68px); margin-bottom:24px;}
+  .contact-cta .btn{margin:0 auto;}
+  .foot-row{
+    display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;
+    padding-top:28px; border-top:1px solid var(--line);
+    font-family:'JetBrains Mono'; font-size:12px; color:var(--muted);
+  }
+
+  /* -------- REVEAL -------- */
+  .reveal{opacity:0; transform:translateY(24px); transition:opacity .6s ease, transform .6s ease;}
+  .reveal.in{opacity:1; transform:translateY(0);}
+
+  @media (prefers-reduced-motion: reduce){
+    .reveal{opacity:1; transform:none; transition:none;}
+    html{scroll-behavior:auto;}
+  }
+
+  @media (max-width: 860px){
+    .hero-grid{grid-template-columns:1fr;}
+    .swatch-stack{height:280px; margin-top:20px;}
+    .about-grid, .team-wrap{grid-template-columns:1fr;}
+    .services-grid{grid-template-columns:1fr;}
+    .field-row{grid-template-columns:1fr;}
+    .nav-links{position:fixed; top:64px; left:0; right:0; background:var(--ink); flex-direction:column;
+      padding:24px 32px; gap:20px; border-bottom:1px solid var(--line); transform:translateY(-120%); transition:transform .3s; }
+    .nav-links.open{transform:translateY(0);}
+    .burger{display:flex;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap" style="padding-left:0;padding-right:0;">
+    <a href="#top" class="logo">IQRA<span>.</span>NAWAZ</a>
+    <div class="nav-links" id="navLinks">
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#tools">Tools</a>
+      <a href="#team">Team</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <button class="burger" id="burger" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero" style="border-bottom:1px solid var(--line);">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow">Graphic Designer · Faisalabad, Pakistan</div>
+        <h1>Design that<br><em>speaks</em> before<br>anyone reads.</h1>
+        <p>I'm Iqra Nawaz — four years of turning briefs into logos, flyers, thumbnails, brochures and business cards that clients actually remember.</p>
+        <div class="btn-row">
+          <a href="#contact" class="btn btn-solid">Start a project</a>
+          <a href="#services" class="btn btn-ghost">See services</a>
+        </div>
+      </div>
+      <div class="swatch-stack">
+        <div class="chip"><div class="swipe"></div><div class="num">01 / IDENTITY</div><div class="name">Logo Design</div></div>
+        <div class="chip"><div class="swipe"></div><div class="num">02 / PRINT</div><div class="name">Flyer Design</div></div>
+        <div class="chip"><div class="swipe"></div><div class="num">03 / SCREEN</div><div class="name">Thumbnail Design</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <div class="tag">01 — About</div>
+          <h2>Who's behind<br>the work</h2>
+        </div>
+        <p>A quick look at the designer and the numbers behind four years in the field.</p>
+      </div>
+      <div class="about-grid reveal">
+        <div class="about-card">
+          <div class="avatar">IN</div>
+          <div class="role">Founder &amp; Lead Designer</div>
+          <h3>Iqra Nawaz</h3>
+          <a class="email" href="mailto:tayabg726@gmail.com">tayabg726@gmail.com</a>
+        </div>
+        <div class="about-copy">
+          <p><strong>I'm Iqra Nawaz, a professional graphic designer</strong> with four years of hands-on experience building visual identities for brands, small businesses and creators. My work spans logo design, flyers, thumbnails, brochures and business cards — always built to be clear first, striking second.</p>
+          <p>Alongside my own client work, I lead a six-person freelance team that also covers video editing and web development, so a brief that starts as a logo can grow into a full visual system without switching hands.</p>
+          <div class="stat-row">
+            <div class="stat"><b>04</b><span>Years experience</span></div>
+            <div class="stat"><b>05</b><span>Design services</span></div>
+            <div class="stat"><b>06</b><span>Team members</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <div class="tag">02 — Services</div>
+          <h2>What I design</h2>
+        </div>
+        <p>Five core services, each built from brief to final file — no filler in between.</p>
+      </div>
+      <div class="services-grid reveal">
+        <div class="service"><div><span class="idx">01</span><div class="dot" style="background:var(--coral);"></div></div><h3>Logo Design</h3></div>
+        <div class="service"><div><span class="idx">02</span><div class="dot" style="background:var(--blue);"></div></div><h3>Flyer Design</h3></div>
+        <div class="service"><div><span class="idx">03</span><div class="dot" style="background:var(--yellow);"></div></div><h3>Thumbnail Design</h3></div>
+        <div class="service"><div><span class="idx">04</span><div class="dot" style="background:var(--coral);"></div></div><h3>Brochure Design</h3></div>
+        <div class="service"><div><span class="idx">05</span><div class="dot" style="background:var(--blue);"></div></div><h3>Business Card Design</h3></div>
+        <div class="service" style="justify-content:center;">
+          <a href="#contact" class="btn btn-ghost" style="align-self:flex-start;">Get a quote →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TOOLS -->
+  <section id="tools">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <div class="tag">03 — Toolkit</div>
+          <h2>Software I design in</h2>
+        </div>
+        <p>The apps behind every file I hand off — production-ready, layered and organized.</p>
+      </div>
+      <div class="tools-strip reveal">
+        <div class="tool-badge"><span class="sq" style="background:#31A8FF;"></span>Photoshop</div>
+        <div class="tool-badge"><span class="sq" style="background:#00C4CC;"></span>Canva</div>
+        <div class="tool-badge"><span class="sq" style="background:#F24E1E;"></span>Figma</div>
+        <div class="tool-badge"><span class="sq" style="background:#FF9A00;"></span>Illustrator</div>
+        <div class="tool-badge"><span class="sq" style="background:#FF3366;"></span>InDesign</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEAM -->
+  <section id="team">
+    <div class="wrap team-wrap">
+      <div class="reveal">
+        <div class="tag">04 — Team</div>
+        <h2 style="margin:14px 0 26px;">Join the crew</h2>
+        <div class="crew-line">
+          <div class="avatars">
+            <div class="a" style="background:var(--coral);">IN</div>
+            <div class="a" style="background:var(--blue);">+5</div>
+          </div>
+          <span class="mono" style="font-size:13px; color:var(--muted);">6 designers working together right now</span>
+        </div>
+        <div class="crew-copy">
+          <p>We're a small freelance team of six covering graphic design, video editing and web development. We're always open to one more — anyone can apply for a spot on the design side.</p>
+        </div>
+        <ul class="req-list">
+          <li><span class="n">01</span>Full name</li>
+          <li><span class="n">02</span>CNIC number</li>
+          <li><span class="n">03</span>Email address</li>
+          <li><span class="n">04</span>Home address</li>
+          <li><span class="n">05</span>Graphic design certificate</li>
+          <li><span class="n">06</span>Phone number (for verification)</li>
+        </ul>
+      </div>
+
+      <form id="joinForm" class="reveal">
+        <div class="field-row">
+          <div class="field">
+            <label for="fname">Full name</label>
+            <input id="fname" name="fname" type="text" required placeholder="Your full name">
+          </div>
+          <div class="field">
+            <label for="cnic">CNIC number</label>
+            <input id="cnic" name="cnic" type="text" required placeholder="42101-1234567-1" pattern="\d{5}-\d{7}-\d{1}" title="Format: 42101-1234567-1">
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="email">Email address</label>
+            <input id="email" name="email" type="email" required placeholder="you@example.com">
+          </div>
+          <div class="field">
+            <label for="phone">Phone number</label>
+            <input id="phone" name="phone" type="tel" required placeholder="03XX-XXXXXXX">
+          </div>
+        </div>
+        <div class="field">
+          <label for="address">Home address</label>
+          <input id="address" name="address" type="text" required placeholder="City, area, street">
+        </div>
+        <div class="field">
+          <label for="cert">Graphic design certificate</label>
+          <label class="file-drop" id="fileLabel" for="cert">Click to attach certificate (PDF/JPG/PNG)</label>
+          <input id="cert" name="cert" type="file" accept=".pdf,.jpg,.jpeg,.png" required class="visually-hidden-file">
+        </div>
+        <button type="submit" class="btn btn-solid" style="margin-top:6px;">Submit application</button>
+        <p class="form-note">Phone number is used for a verification call before onboarding. Your details are only used to review your application.</p>
+        <div class="form-msg ok" id="formMsg">Application received — we'll verify your phone number and get back to you by email.</div>
+      </form>
+    </div>
+  </section>
+
+  <!-- CONTACT / FOOTER -->
+  <footer id="contact">
+    <div class="wrap">
+      <div class="contact-cta reveal">
+        <div class="tag" style="display:block;">05 — Contact</div>
+        <h2>Have a brief?<br>Let's design it.</h2>
+        <a href="mailto:tayabg726@gmail.com" class="btn btn-solid">tayabg726@gmail.com</a>
+      </div>
+      <div class="foot-row">
+        <span>© <span id="year"></span> Iqra Nawaz — Graphic Design</span>
+        <span>Logo · Flyer · Thumbnail · Brochure · Business Card</span>
+      </div>
+    </div>
+  </footer>
+</main>
+
+<script>
+  // mobile nav
+  const burger = document.getElementById('burger');
+  const navLinks = document.getElementById('navLinks');
+  burger.addEventListener('click', () => {
+    const open = navLinks.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open);
+  });
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    navLinks.classList.remove('open');
+    burger.setAttribute('aria-expanded', false);
+  }));
+
+  // scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => io.observe(el));
+
+  // file label update
+  const cert = document.getElementById('cert');
+  const fileLabel = document.getElementById('fileLabel');
+  cert.addEventListener('change', () => {
+    fileLabel.textContent = cert.files.length ? cert.files[0].name : 'Click to attach certificate (PDF/JPG/PNG)';
+  });
+
+  // join form (front-end only — no backend wired up)
+  const joinForm = document.getElementById('joinForm');
+  const formMsg = document.getElementById('formMsg');
+  joinForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    formMsg.classList.add('show');
+    joinForm.querySelector('button[type="submit"]').textContent = 'Submitted ✓';
+  });
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
